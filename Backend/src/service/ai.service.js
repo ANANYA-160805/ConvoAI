@@ -13,11 +13,11 @@ async function generateResponse(chatHistory) {
             contents: chatHistory,
         });
 
-        return response.text;
+        return response.text();
 
     } catch (error) {
 
-        console.log("Gemini Error:", error.message);
+        console.log("Gemini Error:", error);
 
         if (error.status === 429) {
             return "Quota exceeded. Try again later.";
